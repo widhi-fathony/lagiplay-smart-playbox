@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
@@ -136,10 +137,12 @@ function renderReports(){document.getElementById('reportRevenue').textContent=sh
 function initMap(){
  const el=document.getElementById('leafletMap');if(!el)return;
  if(GOOGLE_MAPS_API_KEY!=='PASTE_GOOGLE_MAPS_API_KEY_HERE'&&GOOGLE_MAPS_API_KEY.trim()&&!window.google?.maps){loadGoogleMaps();return;}
- // Prioritaskan Google Maps jika API key valid sudah dipasang.
  if(window.google&&window.google.maps){initGoogleMap();return;}
- // Peta fallback tetap merupakan peta online aktual (OpenStreetMap/CARTO), tanpa API key.
- if(!window.L)return;
+ initLeafletMap();
+}
+function initLeafletMap(){
+ const el=document.getElementById('leafletMap');if(!el)return;
+ if(!window.L){el.innerHTML='<div style="padding:24px;color:#fff;font-size:12px">Peta gagal dimuat. Periksa koneksi internet atau pemblokir CDN, lalu refresh halaman.</div>';return;}
  if(!map){map=L.map('leafletMap').setView([BOGOR_CENTER.lat,BOGOR_CENTER.lng],13);L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:20}).addTo(map);}
  map.invalidateSize();mapMarkers.forEach(m=>map.removeLayer(m));mapMarkers=[];
  db.units.forEach(u=>{const marker=L.marker([Number(u.lat)||BOGOR_CENTER.lat,Number(u.lng)||BOGOR_CENTER.lng]).addTo(map);marker.bindPopup(`<b>${u.id} · ${u.name}</b><br>${u.partner}<br>${u.address||u.location}<br>Status: ${u.status}<br><small>DEMO LOCATION · BOGOR</small>`);mapMarkers.push(marker);});
@@ -156,7 +159,8 @@ function loadGoogleMaps(){
  if(GOOGLE_MAPS_API_KEY==='PASTE_GOOGLE_MAPS_API_KEY_HERE'||!GOOGLE_MAPS_API_KEY.trim()){notify('Google Maps API key belum diisi. Menampilkan peta online OpenStreetMap.');return;}
  if(window.google?.maps){initGoogleMap();return;}if(googleMapLoading)return;googleMapLoading=true;
  window.googleMapsReady=()=>{googleMapLoading=false;initGoogleMap();notify('Google Maps berhasil dimuat');};
- window.googleMapsFailed=()=>{googleMapLoading=false;notify('Google Maps gagal dimuat. Periksa API key dan billing.');};
+ window.googleMapsFailed=()=>{googleMapLoading=false;notify('Google Maps gagal dimuat. Menggunakan peta OpenStreetMap.');initLeafletMap();};
+ window.gm_authFailure=()=>{googleMapLoading=false;googleMap=null;notify('Google Maps menolak API Key atau referrer. Menggunakan OpenStreetMap.');initLeafletMap();};
  const script=document.createElement('script');script.src=`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&callback=googleMapsReady&loading=async`;script.async=true;script.onerror=window.googleMapsFailed;document.head.appendChild(script);
 }
 function openModal(type,record=null){currentModal=type;document.getElementById('modalTitle').textContent=(record?'Edit ':'Add ')+({playbox:'Playbox',partner:'Partner',transaction:'Transaction',maintenance:'Maintenance Report'}[type]);let fields={playbox:[['id','Playbox ID','text'],['name','Playbox name','text'],['partner','Partner','select'],['location','City / location','text'],['address','Address','text'],['status','Status','select:Active,Maintenance,Inactive'],['condition','Condition','text']],partner:[['name','Business name','text'],['pic','PIC name','text'],['category','Business category','text'],['location','City / location','text'],['contact','Contact number','text'],['units','Number of units','number'],['share','LagiPlay share (%)','number'],['status','Status','select:Active,Inactive']],transaction:[['date','Transaction date','date'],['unit','Playbox ID','selectUnits'],['partner','Partner','select'],['duration','Duration (hours)','number'],['rate','Rental rate / hour (Rp)','number']],maintenance:[['unit','Playbox ID','selectUnits'],['issue','Problem description','text'],['date','Report date','date'],['cost','Repair cost (Rp)','number'],['status','Status','select:Needs Inspection,Under Maintenance,Resolved']]};let html=fields[type].map(([key,label,kind])=>{let val=record?.[key]??(key==='date'?new Date().toISOString().slice(0,10):key==='status'?(type==='playbox'?'Active':type==='maintenance'?'Needs Inspection':'Active'):key==='rate'?8000:key==='share'?70:key==='units'?1:'');let input=kind==='select'?`<select name="${key}">${db.partners.map(p=>`<option ${val===p.name?'selected':''}>${p.name}</option>`).join('')}</select>`:kind.startsWith('select:')?`<select name="${key}">${kind.slice(7).split(',').map(v=>`<option ${val===v?'selected':''}>${v}</option>`).join('')}</select>`:kind==='selectUnits'?`<select name="${key}">${db.units.map(u=>`<option ${val===u.id?'selected':''}>${u.id}</option>`).join('')}</select>`:`<input name="${key}" type="${kind}" value="${val}" ${key==='id'&&record?'readonly':''} required>`;return `<div class="field"><label>${label}</label>${input}</div>`}).join('');document.getElementById('modalFields').innerHTML=html;document.getElementById('modalForm').dataset.editId=record?.id||'';document.getElementById('modalBackdrop').classList.add('show')}
