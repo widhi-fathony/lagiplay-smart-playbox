@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#201456">
+<title>Tracking PLAYBOX Lagi.Play</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b94"/><stop offset="1" stop-color="#241a66"/></linearGradient>
+<symbol id="playbox" viewBox="0 0 320 230">
+ <ellipse cx="160" cy="215" rx="128" ry="9" fill="#000" opacity=".28"/>
+ <path d="M112 62V48a14 14 0 0 1 14-14h68a14 14 0 0 1 14 14v14" fill="none" stroke="#a4a9d6" stroke-width="9" stroke-linecap="round"/>
+ <rect x="30" y="58" width="260" height="148" rx="24" fill="url(#gb)"/>
+ <path d="M30 82a24 24 0 0 1 24-24h212a24 24 0 0 1 24 24v22H30z" fill="#4a38b0"/>
+ <rect x="30" y="102" width="260" height="4" fill="#150d3d"/>
+ <text x="160" y="92" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="800" font-size="25" fill="#2f8fd6">LAGI<tspan fill="#fff">.PLAY</tspan></text>
+ <g fill="#9fd0f5" font-size="13" font-family="Arial"><text x="52" y="90">△</text><text x="70" y="90">○</text><text x="250" y="90">✕</text><text x="268" y="90">□</text></g>
+ <rect x="74" y="98" width="28" height="18" rx="6" fill="#c9cdea"/><rect x="218" y="98" width="28" height="18" rx="6" fill="#c9cdea"/>
+ <g stroke="#0e0830" stroke-width="5" stroke-linecap="round"><path d="M52 132h34M52 146h34M52 160h34M52 174h34M52 188h34"/></g>
+ <rect x="108" y="122" width="108" height="72" rx="10" fill="#fff"/>
+ <g fill="#201456"><rect x="116" y="130" width="26" height="26" rx="2"/><rect x="119.5" y="133.5" width="19" height="19" fill="#fff"/><rect x="123" y="137" width="12" height="12"/><rect x="146" y="130" width="6" height="6"/><rect x="154" y="138" width="6" height="6"/><rect x="146" y="146" width="6" height="6"/><rect x="116" y="160" width="6" height="6"/><rect x="128" y="162" width="10" height="6"/><rect x="146" y="158" width="14" height="10"/></g>
+ <text x="166" y="147" font-family="Arial" font-weight="700" font-size="17" fill="#201456">PB-01</text>
+ <text x="166" y="162" font-family="Arial" font-size="9" fill="#6b6b80">Scan: logbook</text>
+ <rect x="116" y="176" width="92" height="10" rx="5" fill="#2f8fd6"/><text x="162" y="184.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="7.5" fill="#fff">ASET LAGIPLAY · JANGAN DIPINDAH</text>
+ <g transform="translate(242 134)"><rect x="0" y="9" width="24" height="19" rx="4" fill="#c9cdea"/><path d="M4 9V6a8 8 0 0 1 16 0v3" fill="none" stroke="#c9cdea" stroke-width="4"/><circle cx="12" cy="18" r="3" fill="#201456"/></g>
+ <g transform="translate(254 178)"><circle r="11" fill="none" stroke="#30d158" stroke-opacity=".4" stroke-width="3"/><circle r="5" fill="#30d158"/></g>
+ <text x="254" y="200" text-anchor="middle" font-family="Arial" font-size="8" fill="#9fd0f5">GPS</text>
+ <g fill="#2f8fd6"><rect x="30" y="58" width="20" height="8" rx="4"/><rect x="270" y="58" width="20" height="8" rx="4"/><rect x="30" y="198" width="20" height="8" rx="4"/><rect x="270" y="198" width="20" height="8" rx="4"/></g>
+</symbol></defs></svg>
+<div class="app" id="app">
+
+  <section class="welcome" id="welcome">
+    <img class="logo" src="assets/logo.jpg" alt="Logo Lagi.Play">
+    <h1>Tracking<br><em>PLAYBOX</em><br>Lagi.Play</h1>
+    <p>Pantau Playbox di setiap mitra: pemakaian, lokasi terdaftar, dan logbook harian.</p>
+    <figure class="w-img"><svg viewBox="0 0 320 230" role="img" aria-label="Prototipe Playbox"><use href="#playbox" width="320" height="230"/></svg>
+      <figcaption>Prototipe Playbox (ilustrasi desain, belum produk final)</figcaption></figure>
+    <button class="cta" id="start">Mulai <i>&rarr;</i></button>
+  </section>
+
+  <div class="shell" id="shell" hidden>
+    <header class="top">
+      <h2 id="title">Unit</h2>
+      <div class="top-act">
+        <span class="live-pill" id="liveBadge" title="Sinkronisasi Real-Time"><i class="live-dot"></i><span id="liveClock">Live</span></span>
+        <button class="pill-btn" id="btnAddDevice" aria-label="Tambah unit Playbox">+ Unit</button>
+        <button class="icon-btn" id="addLog" aria-label="Tambah catatan" title="Catat sesi logbook">✎</button>
+      </div>
+    </header>
+    <main>
+      <section class="view active" id="v-units">
+        <div class="chips" id="chips"></div>
+        <h3 class="sub">Playbox <span id="unitCount"></span></h3>
+        <div id="unitList"></div>
+      </section>
+
+      <section class="view" id="v-map">
+        <div class="map"><div id="mapCanvas" role="application" aria-label="Peta lokasi unit di Bogor"></div>
+          <div class="map-bar">
+            <span>Kabupaten Bogor (peta real-time)</span>
+            <button type="button" class="map-live-btn" id="btnToggleLive"><span id="liveStateTxt">● Live</span></button>
+          </div>
+          <div class="route-box" id="routeCard" hidden>
+            <div class="rb-head">
+              <div><b id="rtUnitName">Playbox 01</b><small id="rtUnitPartner">Lokasi mitra</small></div>
+              <button type="button" class="rb-close" id="rtClose" aria-label="Tutup rute">&times;</button>
+            </div>
+            <div class="rb-stats">
+              <div><span>Jarak</span><b id="rtDist">0,0 km</b></div>
+              <div><span>Estimasi</span><b id="rtEta">0 mnt</b></div>
+              <div><span>Status</span><b id="rtStatus">Live</b></div>
+            </div>
+            <div class="rb-steps" id="rtSteps"></div>
+            <div class="rb-act">
+              <button type="button" class="btn" id="rtStartNav">Mulai Rute</button>
+              <button type="button" class="btn alt" id="rtDetailBtn">Detail Unit</button>
+            </div>
+          </div>
+        </div>
+        <p class="note">Ketuk pin unit di peta untuk melihat jalur rute tercepat dari Basecamp Ruko Utama. Pin biru = GPS real-time. Pin putus-putus = lokasi terdaftar tanpa GPS.</p>
+      </section>
+
+      <section class="view" id="v-log">
+        <form class="card form" id="logForm">
+          <h3>Catatan sesi</h3>
+          <label>Unit<select id="fUnit" required></select></label>
+          <div class="row2"><label>Tanggal<input type="date" id="fDate" required></label><label>Operator<input type="text" id="fOp" placeholder="Inisial staf" required></label></div>
+          <div class="row2"><label>Jam mulai<input type="time" id="fStart" required></label><label>Jam selesai<input type="time" id="fEnd" required></label></div>
+          <div class="row2"><label>Diskon (Rp)<input type="number" id="fDisc" min="0" step="1000" value="0"></label><label>Refund (Rp)<input type="number" id="fRef" min="0" step="1000" value="0"></label></div>
+          <label>Metode bayar<div class="seg" id="fPay"><button type="button" data-v="Tunai" class="on">Tunai</button><button type="button" data-v="Non-tunai">Non-tunai</button></div></label>
+          <label>Referensi bukti bayar<input type="text" id="fProof" placeholder="No. struk / ref transfer"></label>
+          <label>Kondisi / insiden
+            <div class="seg" id="fCond"><button type="button" data-v="Normal" class="on">Normal</button><button type="button" data-v="Perlu perbaikan">Perlu perbaikan</button><button type="button" data-v="Tidak tersedia">Tidak tersedia</button></div>
+          </label>
+          <label>Catatan<input type="text" id="fNote" placeholder="Opsional"></label>
+          <div class="calc" id="fCalc"></div>
+          <button class="btn" type="submit">Simpan catatan</button>
+          <p class="note">Pendapatan rental = tarif × durasi − diskon − refund (Tabel B.1). ID transaksi dibuat otomatis.</p>
+        </form>
+        <div class="log-right">
+          <div class="grid3" id="logMiniStats"></div>
+          <div class="card">
+            <div class="log-head">
+              <div><h3 style="margin:0">Riwayat Logbook</h3><small class="muted" id="logSummaryTxt">Semua transaksi</small></div>
+              <button type="button" class="pill-btn sm" id="btnExportCsv">↓ Export CSV</button>
+            </div>
+            <div class="log-filters">
+              <input type="search" id="logSearch" placeholder="Cari ID, operator, bukti, catatan...">
+              <select id="logFilterUnit"><option value="ALL">Semua Unit</option></select>
+              <select id="logFilterPay">
+                <option value="ALL">Semua Bayar</option>
+                <option value="Tunai">Tunai</option>
+                <option value="Non-tunai">Non-tunai</option>
+              </select>
+            </div>
+            <div class="tbl-wrap">
+              <table class="log-tbl" id="logTable">
+                <thead>
+                  <tr>
+                    <th>Transaksi</th>
+                    <th>Unit</th>
+                    <th>Sesi</th>
+                    <th>Bayar</th>
+                    <th>Kondisi</th>
+                    <th>PIC</th>
+                    <th class="num">Pendapatan</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="logTbody"></tbody>
+              </table>
+            </div>
+            <p class="muted" id="logEmpty" style="text-align:center;padding:18px 0" hidden>Tidak ada catatan sesuai filter.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-qr">
+        <div class="card qr-card">
+          <div class="seg" id="qrUnits"></div>
+          <div class="qr-box"><svg id="qrSvg" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg></div>
+          <h3 id="qrName"></h3>
+          <p class="muted" id="qrUrl"></p>
+          <button class="btn" id="qrOpen">Buka formulir unit</button>
+          <p class="note">QR adalah akses staf ke formulir, bukan pelacak lokasi. Visual rancangan; untuk produksi buat QR dari tautan Google Form tiap unit.</p>
+        </div>
+      </section>
+
+      <section class="view" id="v-dash">
+        <div class="grid2" id="kpis"></div>
+        <div id="usage"></div>
+        <div class="card"><h3>Pendapatan 7 hari</h3><div class="bars" id="bars"></div></div>
+        <div class="card"><h3>Simulasi bagi hasil</h3>
+          <div class="sim" id="sim"></div>
+          <div class="sim-out" id="simOut"></div>
+          <p class="note">Simulasi, bukan proyeksi aktual. Belum memperhitungkan penyusutan, pajak, nilai waktu staf, dan biaya peluang aset.</p>
+        </div>
+        <div class="card"><h3>Pilot 8 minggu</h3><ol class="road" id="road"></ol></div>
+        <div class="card"><h3>Risiko &amp; mitigasi</h3><div id="risk"></div></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar">
+      <div class="brand"><img src="assets/logo.jpg" alt=""><b>Lagi.Play<small>Tracking Playbox</small></b></div>
+      <button data-v="units" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 21h8"/></svg><span>Unit</span></button>
+      <button data-v="map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Peta</span></button>
+      <button data-v="log"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><span>Logbook</span></button>
+      <button data-v="qr"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3m4 0v4h-4m0-3h.01"/></svg><span>QR</span></button>
+      <button data-v="dash"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Ringkasan</span></button>
+    </nav>
+  </div>
+
+  <!-- Modal Tambah Unit Playbox -->
+  <div class="modal-bg" id="addModalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="rb-head" style="margin-bottom:14px">
+        <div><h3 id="modalTitle" style="font-size:19px">Tambah Unit Playbox</h3><small class="muted">Daftarkan perangkat baru ke armada</small></div>
+        <button type="button" class="rb-close" id="closeAddModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="addDeviceForm" class="form">
+        <div class="row2">
+          <label>ID Unit<input type="text" id="newId" placeholder="PB-05" required></label>
+          <label>Nama Playbox<input type="text" id="newName" placeholder="Playbox 05" required></label>
+        </div>
+        <label>Nama Mitra / Lokasi<input type="text" id="newPartner" placeholder="Contoh: Kafe Mitra Cibinong" required></label>
+        <div class="row2">
+          <label>Kategori Area
+            <select id="newArea">
+              <option value="Kafe/warkop mitra">Kafe/warkop mitra</option>
+              <option value="Ruko utama">Ruko utama</option>
+              <option value="Kampus/event (fase lanjut)">Kampus/event (fase lanjut)</option>
+            </select>
+          </label>
+          <label>Filter Wilayah<input type="text" id="newCity" placeholder="Mitra Cibinong" required></label>
+        </div>
+        <label>Alamat Lengkap<input type="text" id="newLoc" placeholder="Jl. Raya Bogor, Kab. Bogor" required></label>
+        <div class="row2">
+          <label>Pelacakan GPS
+            <select id="newGps">
+              <option value="true">Dengan GPS (Real-time)</option>
+              <option value="false">Tanpa GPS (Lokasi terdaftar)</option>
+            </select>
+          </label>
+          <label id="newBatWrap">Baterai (%)<input type="number" id="newBat" min="5" max="100" value="95"></label>
+        </div>
+        <div class="row2">
+          <label>Koordinat Peta X (40–320)<input type="number" id="newX" min="40" max="320" value="180" required></label>
+          <label>Koordinat Peta Y (50–390)<input type="number" id="newY" min="50" max="390" value="200" required></label>
+        </div>
+        <div class="rb-act" style="margin-top:6px">
+          <button type="button" class="btn alt" id="cancelAddModal">Batal</button>
+          <button type="submit" class="btn">Simpan Unit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet" id="sheet" aria-live="polite"></aside>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
