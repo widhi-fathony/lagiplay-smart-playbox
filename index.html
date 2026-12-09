@@ -101,7 +101,7 @@ function makeTransactions(){let arr=[];let amounts=[64000,96000,32000,48000,8000
 function loadData(){let saved=localStorage.getItem('lagiplay_demo');if(saved){try{return JSON.parse(saved)}catch(e){}}let d=clone(DEMO);d.transactions=makeTransactions();return d}
 let db=loadData(),revenueChart=null,shareChart=null,map=null,googleMap=null,mapMarkers=[],googleMapLoading=false,currentModal='';
 // Isi API key Google Maps milik Anda di sini. Jika belum ada, peta OpenStreetMap akan tetap aktif sebagai fallback.
-const GOOGLE_MAPS_API_KEY = 'PASTE_GOOGLE_MAPS_API_KEY_HERE';
+const GOOGLE_MAPS_API_KEY = 'AIzaSyAvSN6CYuES8cgh-XVy95OztKA5X-LQPUA';
 const BOGOR_CENTER = {lat:-6.5950,lng:106.8167};
 // Migrasi data demo lama agar semua lokasi konsisten di Bogor.
 function normalizeBogorDemo(){const locations={
